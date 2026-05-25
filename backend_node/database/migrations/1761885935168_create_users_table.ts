@@ -5,13 +5,36 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table.increments('id').notNullable()
-      table.string('full_name').nullable()
+      table.increments('id').primary()
+      table.string('nom_complet', 255).notNullable()
       table.string('email', 254).notNullable().unique()
-      table.string('password').notNullable()
+      table.string('password', 180).notNullable()
+      table.string('telephone', 20).nullable()
+      table.string('carte_membre_numero', 50).nullable().unique()
+      
+      // Rôles et niveaux d'accès administratifs au sein du parti
+      table
+        .enum('role', [
+          'SUPER_ADMIN', 
+          'ADMIN_FEDERATION', 
+          'ADMIN_SECTION', 
+          'ADMIN_SOUS_SECTION', 
+          'ADMIN_CELLULE', 
+          'MEMBRE'
+        ])
+        .defaultTo('MEMBRE')
+        .notNullable()
+      
+      // Liaison du compte utilisateur à sa structure d'attachement
+      table
+        .integer('structure_id')
+        .unsigned()
+        .references('id')
+        .inTable('structures')
+        .onDelete('SET NULL')
+        .nullable()
 
-      table.timestamp('created_at').notNullable()
-      table.timestamp('updated_at').nullable()
+      table.timestamps(true, true)
     })
   }
 
