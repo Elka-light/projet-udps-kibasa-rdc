@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UDPS Kibasa RDC - MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-wrap">
+          <img src="/logo-udps-kibasa.jpeg" alt="Logo UDPS Kibasa RDC" class="brand-logo" />
+          <div>
+            <div class="brand">UDPS Kibasa RDC</div>
+            <small>Gestion des adhésions et structures</small>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Navigation principale">
+          <a href="#features">Fonctionnalités</a>
+          <a href="#authSection">Inscription</a>
+        </nav>
+        <button id="logoutBtn" class="secondary hidden">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero panel hero-shell">
+        <div class="hero-badge-line">
+          <span class="eyebrow">MVP de démonstration</span>
+          <span class="status-pill">Version premium</span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-copy">
+            <h1>Des adhésions plus simples, plus sécurisées et plus visibles.</h1>
+            <p>
+              Une plateforme pensée pour suivre les demandes d’adhésion, valider les comptes,
+              administrer les structures territoriales et renforcer la gouvernance de l’UDPS Kibasa RDC.
+            </p>
+
+            <div class="cta-row">
+              <a href="#authSection" class="primary-btn">Faire une demande</a>
+              <button type="button" class="secondary ghost" data-scroll-target="features">
+                Découvrir le parcours
+              </button>
+            </div>
+
+            <ul class="trust-list">
+              <li>Validation des comptes</li>
+              <li>Administration territoriale</li>
+              <li>Suivi des structures</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="visual-card">
+              <div class="mini-pill">Plateforme membre</div>
+              <img src="/logo-udps-kibasa.jpeg" alt="Symbole UDPS Kibasa RDC" class="hero-logo" />
+              <div class="visual-grid">
+                <div>
+                  <strong>1.2k</strong>
+                  <span>Membres</span>
+                </div>
+                <div>
+                  <strong>24</strong>
+                  <span>Structures</span>
+                </div>
+                <div>
+                  <strong>96%</strong>
+                  <span>Validation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel metrics-strip" aria-label="Indicateurs clés">
+        <div class="metric-item">
+          <strong>03</strong>
+          <span>Étapes principales</span>
+        </div>
+        <div class="metric-item">
+          <strong>100%</strong>
+          <span>Traçabilité</span>
+        </div>
+        <div class="metric-item">
+          <strong>24/7</strong>
+          <span>Accès admin</span>
+        </div>
+      </section>
+
+      <section id="features" class="feature-grid" aria-label="Fonctionnalités">
+        <article class="panel feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Inscription citoyenne</h3>
+          <p>Le membre soumet sa demande d’adhésion depuis un formulaire simple et sécurisé.</p>
+        </article>
+
+        <article class="panel feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Validation admin</h3>
+          <p>L’administration examine les demandes, attribue les rôles et active les comptes.</p>
+        </article>
+
+        <article class="panel feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Gestion territoriale</h3>
+          <p>Les structures, sections et cellules sont structurées pour une gouvernance claire.</p>
+        </article>
+      </section>
+
+      <section id="authSection" class="panel auth-panel">
+        <div class="auth-header">
+          <div>
+            <span class="eyebrow soft">Accès au système</span>
+            <h2>Connexion ou demande d’adhésion</h2>
+          </div>
+          <div class="auth-note">MVP conçu pour démonstration</div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-target="signupPanel">Inscription</button>
+          <button class="tab" data-target="loginPanel">Connexion</button>
+        </div>
+
+        <div id="signupPanel" class="tab-panel active">
+          <form id="signupForm" class="stack">
+            <h3>Créer un compte membre</h3>
+            <input type="text" name="fullName" placeholder="Nom complet" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="tel" name="telephone" placeholder="Téléphone" />
+            <input type="password" name="password" placeholder="Mot de passe" required />
+            <input
+              type="password"
+              name="passwordConfirmation"
+              placeholder="Confirmer le mot de passe"
+              required
+            />
+            <button type="submit">Envoyer la demande</button>
+          </form>
+        </div>
+
+        <div id="loginPanel" class="tab-panel">
+          <form id="loginForm" class="stack">
+            <h3>Connexion</h3>
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Mot de passe" required />
+            <button type="submit">Se connecter</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <div class="row three-columns">
+          <div class="panel card">
+            <h3>Profil</h3>
+            <div id="profileBox" class="muted">Chargement...</div>
+          </div>
+
+          <div class="panel card">
+            <h3>Statut</h3>
+            <div id="statusBox" class="badge neutral">-</div>
+          </div>
+
+          <div class="panel card">
+            <h3>Rôle</h3>
+            <div id="roleBox" class="badge neutral">-</div>
+          </div>
+        </div>
+
+        <div class="panel admin-block" id="adminPanel">
+          <h2>Tableau de bord administrateur</h2>
+          <div id="dashboardSummary" class="summary-grid"></div>
+
+          <div class="admin-grid">
+            <div>
+              <h3>Demandes en attente</h3>
+              <div id="pendingList" class="list-box"></div>
+            </div>
+
+            <div>
+              <h3>Structures</h3>
+              <div id="structureList" class="list-box"></div>
+            </div>
+          </div>
+
+          <form id="structureForm" class="stack inline-form">
+            <h3>Créer une structure</h3>
+            <input type="text" name="nom" placeholder="Nom de la structure" required />
+            <select name="type" required>
+              <option value="FEDERATION">Fédération</option>
+              <option value="SECTION">Section</option>
+              <option value="SOUS_SECTION">Sous-section</option>
+              <option value="CELLULE">Cellule</option>
+            </select>
+            <input type="number" name="parentId" placeholder="ID parent (optionnel)" />
+            <button type="submit">Créer la structure</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

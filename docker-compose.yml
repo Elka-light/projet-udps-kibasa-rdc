@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: udps_kibasa
+      POSTGRES_USER: udps
+      POSTGRES_PASSWORD: 318075308
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  postgres_test:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: udps_kibasa_test
+      POSTGRES_USER: udps
+      POSTGRES_PASSWORD: 318075308
+    ports:
+      - '5433:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U udps -d udps_kibasa_test']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:

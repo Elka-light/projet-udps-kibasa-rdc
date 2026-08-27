@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 import type { Authenticators } from '@adonisjs/auth/types'
+import ApiException from '#exceptions/api_exception'
 
 /**
  * Auth middleware is used authenticate HTTP requests and deny
@@ -15,6 +16,9 @@ export default class AuthMiddleware {
     } = {}
   ) {
     await ctx.auth.authenticateUsing(options.guards)
+    if (ctx.auth.user?.status !== 'ACTIVE') {
+      throw new ApiException('ACCOUNT_NOT_ACTIVE', "Ce compte n'est pas actif.", 403)
+    }
     return next()
   }
 }
